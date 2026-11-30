@@ -119,7 +119,7 @@ function renderDiagram() {
         lastTransition.symbol === symbol;
 
     const edgeColor = (from, symbol) =>
-        edgeActive(from, symbol) ? "#63d9e8" : "#858ba7";
+        edgeActive(from, symbol) ? "#4a6fa5" : "#8a8270";
 
     const edgeWidth = (from, symbol) =>
         edgeActive(from, symbol) ? 3.5 : 2;
@@ -131,13 +131,13 @@ function renderDiagram() {
     const oActive = currentState === "O";
 
     const stateFill = active =>
-        active ? "#29234b" : "#171b2a";
+        active ? "#f6db72" : "#fffdf7";
 
     const stateStroke = active =>
-        active ? "#9b8cff" : "#515873";
+        active ? "#c9a227" : "#b9ab85";
 
     const stateText = active =>
-        active ? "#ffffff" : "#d4d8e9";
+        active ? "#2b2a24" : "#2b2a24";
 
     const outputText = (state, active) =>
         isMealy
@@ -145,17 +145,17 @@ function renderDiagram() {
             : `<text x="${state === "E" ? 170 : 430}"
                        y="167"
                        text-anchor="middle"
-                       fill="${active ? "#63d9e8" : "#53d6a2"}"
+                       fill="${active ? "#4a6fa5" : "#7a7565"}"
                        font-size="13"
                        font-weight="700">${states[state].output}</text>`;
 
     const edgeLabel = (x, y, text) => `
         <text x="${x}" y="${y}"
               text-anchor="middle"
-              fill="#d6d9eb"
+              fill="#2b2a24"
               font-size="13"
               font-weight="600"
-              stroke="#10131e"
+              stroke="#fdf9ec"
               stroke-width="5"
               paint-order="stroke">${text}</text>`;
 
@@ -186,7 +186,7 @@ function renderDiagram() {
                     refX="7"
                     refY="4"
                     orient="auto">
-                <path d="M0,0 L8,4 L0,8 Z" fill="#858ba7"/>
+                <path d="M0,0 L8,4 L0,8 Z" fill="#8a8270"/>
             </marker>
 
             <marker id="active-arrow"
@@ -195,20 +195,21 @@ function renderDiagram() {
                     refX="7"
                     refY="4"
                     orient="auto">
-                <path d="M0,0 L8,4 L0,8 Z" fill="#63d9e8"/>
+                <path d="M0,0 L8,4 L0,8 Z" fill="#4a6fa5"/>
             </marker>
         </defs>
 
         <!-- Initial state arrow -->
         <path d="M 45 150 L 119 150"
               fill="none"
-              stroke="#53d6a2"
+              stroke="#4a6fa5"
               stroke-width="2"
               marker-end="url(#arrow)"/>
 
         <!-- Self-loop at E -->
         <path d="M 145 119
                 C 104 54, 236 54, 195 119"
+                class="edge ${edgeActive("E", "0") ? "is-active" : ""}"
                 fill="none"
                 stroke="${edgeColor("E", "0")}"
                 stroke-width="${edgeWidth("E", "0")}"
@@ -219,6 +220,7 @@ function renderDiagram() {
         <!-- E to O -->
         <path d="M 207 130
                     Q 300 55, 393 130"
+                class="edge ${edgeActive("E", "1") ? "is-active" : ""}"
                 fill="none"
                 stroke="${edgeColor("E", "1")}"
                 stroke-width="${edgeWidth("E", "1")}"
@@ -229,6 +231,7 @@ function renderDiagram() {
         <!-- O to E -->
         <path d="M 393 170
                 Q 300 245, 207 170"
+            class="edge ${edgeActive("O", "1") ? "is-active" : ""}"
             fill="none"
             stroke="${edgeColor("O", "1")}"
             stroke-width="${edgeWidth("O", "1")}"
@@ -239,6 +242,7 @@ function renderDiagram() {
         <!-- Self-loop at O -->
         <path d="M 405 119
          C 364 54, 496 54, 455 119"
+                class="edge ${edgeActive("O", "0") ? "is-active" : ""}"
                 fill="none"
                 stroke="${edgeColor("O", "0")}"
                 stroke-width="${edgeWidth("O", "0")}"
@@ -248,6 +252,7 @@ function renderDiagram() {
 
         <!-- State E -->
         <circle cx="170" cy="150" r="43"
+                class="state-node ${eActive ? "is-active" : ""}"
                 fill="${stateFill(eActive)}"
                 stroke="${stateStroke(eActive)}"
                 stroke-width="${eActive ? 3 : 2}"/>
@@ -262,6 +267,7 @@ function renderDiagram() {
 
         <!-- State O -->
         <circle cx="430" cy="150" r="43"
+                class="state-node ${oActive ? "is-active" : ""}"
                 fill="${stateFill(oActive)}"
                 stroke="${stateStroke(oActive)}"
                 stroke-width="${oActive ? 3 : 2}"/>
@@ -908,15 +914,15 @@ function renderConvertedDiagram(machine) {
         const label = machine.type === "mealy" ? `${symbol}/${edge.output}` : symbol;
         const midX = (from.x + to.x) / 2;
         const curveY = from.x === to.x ? 65 + index * 22 : (index % 2 ? 205 : 55);
-        edges += `<path d="M ${from.x} ${from.y - 28} Q ${midX} ${curveY} ${to.x} ${to.y - 28}" fill="none" stroke="#858ba7" stroke-width="1.5"/><text x="${midX}" y="${curveY - 5}" text-anchor="middle" fill="#d6d9eb" font-size="11">${escapeHTML(label)}</text>`;
+        edges += `<path d="M ${from.x} ${from.y - 28} Q ${midX} ${curveY} ${to.x} ${to.y - 28}" class="conv-edge" fill="none" stroke="#8a8270" stroke-width="1.5"/><text x="${midX}" y="${curveY - 5}" text-anchor="middle" fill="#2b2a24" font-size="11">${escapeHTML(label)}</text>`;
     }));
     const nodes = machine.states.map(state => {
         const pos = positions[state];
-        const output = machine.type === "moore" ? `<text x="${pos.x}" y="${pos.y + 20}" text-anchor="middle" fill="#63d9e8" font-size="11">${escapeHTML(machine.stateOutputs[state])}</text>` : "";
-        return `<circle cx="${pos.x}" cy="${pos.y}" r="29" fill="#29234b" stroke="#9b8cff" stroke-width="2"/><text x="${pos.x}" y="${pos.y + 4}" text-anchor="middle" fill="white" font-size="11">${escapeHTML(state)}</text>${output}`;
+        const output = machine.type === "moore" ? `<text x="${pos.x}" y="${pos.y + 20}" text-anchor="middle" fill="#4a6fa5" font-size="11">${escapeHTML(machine.stateOutputs[state])}</text>` : "";
+        return `<circle cx="${pos.x}" cy="${pos.y}" r="29" fill="#fffdf7" stroke="#4a6fa5" stroke-width="2"/><text x="${pos.x}" y="${pos.y + 4}" text-anchor="middle" fill="#2b2a24" font-size="11">${escapeHTML(state)}</text>${output}`;
     }).join("");
     const start = positions[machine.start];
-    container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Converted machine state diagram"><defs><marker id="conv-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#858ba7"/></marker></defs><path d="M ${start.x - 65} ${start.y} L ${start.x - 31} ${start.y}" stroke="#53d6a2" stroke-width="2" fill="none" marker-end="url(#conv-arrow)"/>${edges}${nodes}</svg>`;
+    container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Converted machine state diagram"><defs><marker id="conv-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8a8270"/></marker></defs><path d="M ${start.x - 65} ${start.y} L ${start.x - 31} ${start.y}" stroke="#4a6fa5" stroke-width="2" fill="none" marker-end="url(#conv-arrow)"/>${edges}${nodes}</svg>`;
 }
 
 function renderConversionResult(source, target) {
@@ -938,6 +944,7 @@ function renderConversionResult(source, target) {
     document.getElementById("conv-verify-result").textContent = "";
     document.getElementById("conv-verify-result").className = "conversion-message";
     conversionResult.hidden = false;
+    animateSection(conversionResult);
 }
 
 function verifyTransducerEquivalence(left, right) {
@@ -1022,6 +1029,24 @@ function loadParityConversionExample() {
     conversionResult.hidden = true;
 }
 
+/* =========================================
+    SECTION ENTRANCE MOTION
+    ========================================= */
+
+function animateSection(section) {
+    const items = section.querySelectorAll(
+        ":scope > header, :scope > section, :scope > .panel"
+    );
+    const targets = items.length ? items : [section];
+
+    targets.forEach((el, index) => {
+        el.classList.remove("animate-in");
+        void el.offsetWidth;
+        el.style.animationDelay = `${index * 60}ms`;
+        el.classList.add("animate-in");
+    });
+}
+
 conversionNav.addEventListener("click", () => navigateToSection(conversionSection, conversionNav));
 const originalNavigateToSection = navigateToSection;
 function navigateToSection(section, activeNav) {
@@ -1031,6 +1056,7 @@ function navigateToSection(section, activeNav) {
     simulatorSection.hidden = section !== simulatorSection;
     conversionSection.hidden = section !== conversionSection;
     theorySection.hidden = section !== theorySection;
+    animateSection(section);
     section.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -1054,3 +1080,6 @@ conversionType.addEventListener("change", buildConversionEditor);
 // Initialize the conversion editor without changing the existing simulator.
 updateConversionStartOptions("A");
 buildConversionEditor();
+
+// Animate the first visible section on load.
+animateSection(simulatorSection);

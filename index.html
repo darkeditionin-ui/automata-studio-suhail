@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Interactive Mealy and Moore finite-state machine simulator">
-    <title>Automata Studio | Mealy–Moore Simulator</title>
+    <link rel="icon" href="data:,">
+    <title>Automata | Mealy–Moore Simulator</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -15,10 +16,7 @@
 
         <!-- Sidebar -->
         <aside class="sidebar">
-            <a href="#" class="brand">
-                <span class="brand-icon">A</span>
-                <span>Automata<span class="brand-light">Studio</span></span>
-            </a>
+            <a href="#" class="brand">Automata</a>
 
             <p class="nav-heading">WORKSPACE</p>
 
@@ -33,14 +31,6 @@
             <button class="nav-item" id="theory-nav" type="button">
                 <span>⌘</span> Theory & Concepts
             </button>
-
-            <div class="sidebar-bottom">
-                <div class="status-indicator"></div>
-                <div>
-                    <strong>Ready to simulate</strong>
-                    <p>Finite State Machines</p>
-                </div>
-            </div>
         </aside>
 
         <!-- Main workspace -->
@@ -51,14 +41,12 @@
 
                 <header class="topbar">
                     <div>
-                        <p class="eyebrow">THEORY OF COMPUTATION</p>
+                        <h2 class="kicker">Theory of computation</h2>
                         <h1>Machine Simulator</h1>
                         <p class="subtitle">
                             Design, visualize and simulate finite-state machines.
                         </p>
                     </div>
-
-                    <span class="version-badge">PROJECT · 01</span>
                 </header>
 
                 <!-- Machine type selection -->
@@ -116,7 +104,7 @@
                     <article class="panel diagram-panel">
                         <div class="section-heading">
                             <div>
-                                <p class="eyebrow">VISUALIZATION</p>
+                                <h3 class="kicker">Visualization</h3>
                                 <h2>State diagram</h2>
                             </div>
                             <span class="live-badge">
@@ -143,7 +131,7 @@
                     <article class="panel controls-panel">
                         <div class="section-heading">
                             <div>
-                                <p class="eyebrow">INPUT</p>
+                                <h3 class="kicker">Input</h3>
                                 <h2>Run simulation</h2>
                             </div>
                         </div>
@@ -194,7 +182,7 @@
                 <section class="panel transition-panel">
                     <div class="section-heading">
                         <div>
-                            <p class="eyebrow">MACHINE DEFINITION</p>
+                            <h3 class="kicker">Machine definition</h3>
                             <h2>Transition table</h2>
                             <p class="muted">
                                 Inspect the transition and output functions.
@@ -221,7 +209,7 @@
                 <section class="panel trace-panel">
                     <div class="section-heading">
                         <div>
-                            <p class="eyebrow">EXECUTION</p>
+                            <h3 class="kicker">Execution</h3>
                             <h2>Transition trace</h2>
                             <p class="muted">
                                 Follow the machine's execution, one symbol at a time.
@@ -260,7 +248,7 @@
                 <section class="panel formal-panel">
                     <div class="section-heading">
                         <div>
-                            <p class="eyebrow">THEORY OF COMPUTATION</p>
+                            <h3 class="kicker">Theory of computation</h3>
                             <h2>Formal machine definition</h2>
                             <p class="muted">
                                 The mathematical representation of the selected machine.
@@ -320,16 +308,15 @@
             <section id="conversion-section" class="conversion-section" hidden>
                 <header class="topbar">
                     <div>
-                        <p class="eyebrow">THEORY OF COMPUTATION</p>
+                        <h2 class="kicker">Theory of computation</h2>
                         <h1>Machine Conversion</h1>
                         <p class="subtitle">Build a deterministic transducer and convert it between Mealy and Moore forms.</p>
                     </div>
-                    <span class="version-badge">PROJECT · 02</span>
                 </header>
 
                 <section class="panel conversion-panel">
                     <div class="section-heading">
-                        <div><p class="eyebrow">STEP 1 · DEFINE</p><h2>Input machine</h2>
+                        <div><h3 class="kicker">Step 1 · define</h3><h2>Input machine</h2>
                         <p class="muted">Use comma-separated symbols. State names and alphabet symbols must be unique.</p></div>
                     </div>
                     <div class="conversion-fields">
@@ -352,22 +339,22 @@
                 </section>
 
                 <section id="conv-result" class="conversion-result" hidden>
-                    <div class="conversion-result-heading"><div><p class="eyebrow">STEP 2 · RESULT</p><h2 id="conv-result-title">Converted machine</h2></div>
+                    <div class="conversion-result-heading"><div><h3 class="kicker">Step 2 · result</h3><h2 id="conv-result-title">Converted machine</h2></div>
                         <span class="step-counter" id="conv-state-count"></span></div>
                     <div class="panel conversion-panel">
                         <h3>Conversion explanation</h3>
                         <ol id="conv-explanation" class="conversion-explanation"></ol>
                     </div>
                     <div class="panel conversion-panel">
-                        <div class="section-heading"><div><p class="eyebrow">OUTPUT</p><h2>Converted transition table</h2></div></div>
+                        <div class="section-heading"><div><h3 class="kicker">Output</h3><h2>Converted transition table</h2></div></div>
                         <div class="table-wrapper"><table><thead id="conv-result-head"></thead><tbody id="conv-result-body"></tbody></table></div>
                     </div>
                     <div class="panel conversion-panel">
-                        <div class="section-heading"><div><p class="eyebrow">STRUCTURE</p><h2>Converted state diagram</h2></div></div>
+                        <div class="section-heading"><div><h3 class="kicker">Structure</h3><h2>Converted state diagram</h2></div></div>
                         <div id="conv-diagram" class="conversion-diagram"></div>
                     </div>
                     <div class="panel conversion-panel equivalence-panel">
-                        <div><p class="eyebrow">STEP 3 · VERIFY</p><h2>Output equivalence</h2>
+                        <div><h3 class="kicker">Step 3 · verify</h3><h2>Output equivalence</h2>
                         <p class="muted">Checks every reachable state-pair and input symbol. The initial Moore output is treated as a separate initial marker.</p></div>
                         <button class="btn-primary" id="conv-verify" type="button">Verify equivalence</button>
                         <p id="conv-verify-result" class="conversion-message" aria-live="polite"></p>
@@ -377,7 +364,7 @@
 
             <!-- Theory panel -->
             <section class="panel theory-panel" id="theory-section" hidden>
-                <p class="eyebrow">THEORY REFERENCE</p>
+                <h3 class="kicker">Theory reference</h3>
                 <h2>Understand the machine</h2>
 
                 <div class="theory-grid">
@@ -401,7 +388,7 @@
             </section>
 
             <footer>
-                <span>Automata Studio</span>
+                <span>Automata</span>
                 <span>Theory of Computation · Mealy–Moore Simulator</span>
             </footer>
 
